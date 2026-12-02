@@ -1,0 +1,8 @@
+{
+  "label": "GitHub",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Notes on using GitHub for version control and collaboration."
+  }
+}

@@ -22,8 +22,8 @@ Rule of thumb: protect any branch you’d be unhappy to see broken, and turn on 
 
 1. Open the repository and click Settings.
 2. In the left menu, click Branches.
-3. Next to “Branch protection rules,” click Add rule.
-4. Under “Branch name pattern,” enter the branch to protect (e.g. `main`). Patterns work too, so `release/*` covers every branch starting with `release/`.
+3. Under “Branch protection rules,” click Add classic branch protection rule.
+4. Under “Branch name pattern,” enter the branch to protect (e.g. `main`). Patterns work too, so `release/*` covers branches directly under `release/`. Use `release/**/*` to include deeper nesting like `release/v1/hotfix`.
 
 5. Choose your rules. A sensible baseline for a team are:
 
@@ -35,5 +35,6 @@ Rule of thumb: protect any branch you’d be unhappy to see broken, and turn on 
 
 :::tip[Notes]
 
-You need admin permissions on the repository in order to create and apply these protection rules!
+- You need admin permissions on the repository in order to create and apply these protection rules!
+- GitHub also offers rulesets, an alternative to branch protection rules that can apply a single set of rules across multiple repositories in an organization.
 :::
