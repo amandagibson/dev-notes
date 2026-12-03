@@ -80,8 +80,8 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // Replace with your project's social card
-      image: "img/docusaurus-social-card.jpg",
+      // Shown when the site is shared as a link (1200x630).
+      image: "img/social-card.png",
       // Light only: the theme is light Platinum windows on a dark night sky,
       // so it already reads as both. See src/css/custom.css.
       colorMode: {
