@@ -78,13 +78,17 @@ const config = {
     ({
       // Replace with your project's social card
       image: "img/docusaurus-social-card.jpg",
+      // Light only: the theme is light Platinum windows on a dark night sky,
+      // so it already reads as both. See src/css/custom.css.
       colorMode: {
-        respectPrefersColorScheme: true,
+        defaultMode: "light",
+        disableSwitch: true,
+        respectPrefersColorScheme: false,
       },
       navbar: {
         title: "Dev Notes",
         logo: {
-          alt: "My Site Logo",
+          alt: "Dev Notes",
           src: "img/logo.svg",
         },
         items: [

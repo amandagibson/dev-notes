@@ -1,46 +1,371 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Site theme: Mac OS 8/9 "Platinum" windows on a starry night desktop.
+ *
+ * - The navbar is the menu bar.
+ * - Every page sits on the night sky (a fixed gradient plus a tiled star pattern).
+ * - Docs pages, category pages and Markdown pages sit inside a grey window.
+ * - The sidebar is a grey Finder-style list.
+ *
+ * The site is light-mode only (see colorMode in docusaurus.config.js):
+ * the windows are the "light" parts and the sky is already dark.
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  /* Swap this for a Chicago/Charcoal-style pixel font if one gets added. */
+  --mac-font: Charcoal, Chicago, ChicagoFLF, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --mac-platinum: #dddddd;
+  --mac-shadow: #777777;
+  --mac-highlight: #3333cc;
+  --mac-night: #0d0a24;
+  --mac-night-sky: radial-gradient(ellipse at 70% 120%, #b34a9b 0%, #4b2a86 40%, #1a1240 75%, #0d0a24 100%);
+  --mac-ridges: repeating-linear-gradient(#dddddd 0 1px, #999999 1px 2px, #ffffff 2px 3px);
+
+  /* Classic link blue, a touch softer than #0000ee. */
+  --ifm-color-primary: #3448b8;
+  --ifm-color-primary-dark: #2f41a6;
+  --ifm-color-primary-darker: #2c3d9c;
+  --ifm-color-primary-darkest: #243281;
+  --ifm-color-primary-light: #4559c6;
+  --ifm-color-primary-lighter: #4f62c9;
+  --ifm-color-primary-lightest: #6b7cd2;
+
+  --ifm-font-family-base: Geneva, Verdana, system-ui, -apple-system, sans-serif;
+  --ifm-heading-font-family: var(--mac-font);
   --ifm-code-font-size: 95%;
+  --ifm-background-color: var(--mac-night);
+  --ifm-navbar-height: 2.5rem;
+  --ifm-navbar-background-color: transparent;
+  --ifm-navbar-shadow: none;
+  --ifm-global-radius: 0;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+/* ---------- Desktop ---------- */
+
+body {
+  background-color: var(--mac-night);
+  /* A 240px tile of pixel stars over the sky gradient. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' shape-rendering='crispEdges' fill='%23fff'%3E%3Crect x='12' y='18' width='2' height='2'/%3E%3Crect x='58' y='6' width='2' height='2' opacity='.6'/%3E%3Crect x='97' y='41' width='3' height='3'/%3E%3Crect x='140' y='14' width='2' height='2' opacity='.7'/%3E%3Crect x='188' y='33' width='2' height='2'/%3E%3Crect x='226' y='9' width='2' height='2' opacity='.5'/%3E%3Crect x='30' y='70' width='2' height='2' opacity='.8'/%3E%3Crect x='76' y='92' width='2' height='2' opacity='.5'/%3E%3Crect x='121' y='78' width='2' height='2'/%3E%3Crect x='168' y='101' width='3' height='3' opacity='.8'/%3E%3Crect x='212' y='70' width='2' height='2' opacity='.6'/%3E%3Crect x='6' y='130' width='2' height='2' opacity='.6'/%3E%3Crect x='50' y='151' width='2' height='2'/%3E%3Crect x='99' y='133' width='2' height='2' opacity='.5'/%3E%3Crect x='145' y='160' width='2' height='2' opacity='.9'/%3E%3Crect x='196' y='140' width='2' height='2' opacity='.5'/%3E%3Crect x='232' y='171' width='2' height='2'/%3E%3Crect x='22' y='206' width='3' height='3' opacity='.7'/%3E%3Crect x='70' y='222' width='2' height='2' opacity='.6'/%3E%3Crect x='118' y='196' width='2' height='2'/%3E%3Crect x='163' y='229' width='2' height='2' opacity='.5'/%3E%3Crect x='207' y='210' width='2' height='2' opacity='.8'/%3E%3C/svg%3E"),
+    var(--mac-night-sky);
+  background-attachment: fixed;
+  background-size: 240px 240px, cover;
 }
 
-.docMainContainer[class*='docMainContainer'] > .container {
+::selection {
+  background: var(--mac-highlight);
+  color: #fff;
+}
+
+/* ---------- Menu bar ---------- */
+
+.navbar {
+  padding: 0 0.75rem;
+  background: linear-gradient(#f2f2f2, #dcdcdc);
+  border-bottom: 1px solid #888;
+  font-family: var(--mac-font);
+  font-size: 0.85rem;
+}
+
+.navbar__brand {
+  margin-right: 0.5rem;
+}
+
+.navbar__logo {
+  height: 1.25rem;
+  margin-right: 0.4rem;
+}
+
+.navbar__title,
+.navbar__link {
+  color: #000;
+  font-weight: normal;
+}
+
+.navbar__link {
+  padding: 0.25rem 0.6rem;
+}
+
+/* Menu titles invert when you point at them, like a pulled-down menu. */
+.navbar__link:hover,
+.navbar__link--active,
+.navbar__brand:hover .navbar__title {
+  background: var(--mac-highlight);
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar__toggle {
+  color: #000;
+}
+
+.navbar-sidebar,
+.navbar-sidebar__brand {
+  background: var(--mac-platinum);
+}
+
+/* ---------- Window chrome (shared by the landing page and docs) ---------- */
+
+.platinum-window {
+  background: var(--mac-platinum);
+  border: 1px solid #000;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.45);
+  padding: 0 4px 4px;
+  color: #000;
+}
+
+.platinum-titlebar {
+  position: relative;
+  height: 22px;
+  /* Ridges, a close box on the left and a zoom box on the right. */
+  background:
+    linear-gradient(135deg, #999, #fff) 7px 6px / 9px 9px no-repeat,
+    linear-gradient(#333, #333) 6px 5px / 11px 11px no-repeat,
+    linear-gradient(135deg, #999, #fff) right 7px top 6px / 9px 9px no-repeat,
+    linear-gradient(#333, #333) right 6px top 5px / 11px 11px no-repeat,
+    var(--mac-ridges) 0 6px / 100% 9px no-repeat;
+}
+
+.platinum-titlebar__name {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 8px;
+  background: var(--mac-platinum);
+  font-family: var(--mac-font);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.platinum-infobar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 10px 3px;
+  font-family: var(--mac-font);
+  font-size: 0.7rem;
+  color: #222;
+}
+
+/* The white content area, sunk into the window. */
+.platinum-pane {
+  background: #fff;
+  border: 1px solid;
+  border-color: var(--mac-shadow) #fff #fff var(--mac-shadow);
+}
+
+.platinum-button,
+.pagination-nav__link {
+  display: inline-block;
+  padding: 0.25rem 1.4rem;
+  background: linear-gradient(#fff, #ccc);
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #000;
+  font-family: var(--mac-font);
+}
+
+.platinum-button:hover,
+.pagination-nav__link:hover {
+  color: #000;
+  text-decoration: none;
+  border-color: #000;
+}
+
+.platinum-button:active,
+.pagination-nav__link:active {
+  background: linear-gradient(#999, #bbb);
+}
+
+/* The default button gets the thick outer ring. */
+.platinum-button--default {
+  box-shadow: 0 0 0 2px var(--mac-platinum), 0 0 0 3px #333;
+}
+
+/* ---------- Docs, category and Markdown pages as windows ---------- */
+
+/* Space around the docs window comes from its parent, so the window itself can stay width: 100%. */
+main[class*='docMainContainer'] {
+  padding: 1.5rem 1rem 1.5rem 0.75rem;
+}
+
+main[class*='docMainContainer'] > .container,
+.mdx-wrapper main.container {
+  box-sizing: border-box;
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - var(--ifm-navbar-height) - 180px);
+  padding: 22px 4px 4px !important;
+  background: var(--mac-platinum);
+  border: 1px solid #000;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.45);
+  color: #000;
 }
 
-.generatedIndexPage[class*='generatedIndexPage'] {
+/* Title bar, drawn the same way as .platinum-titlebar. */
+main[class*='docMainContainer'] > .container::before,
+.mdx-wrapper main.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 4px;
+  right: 4px;
+  height: 22px;
+  background:
+    linear-gradient(135deg, #999, #fff) 7px 6px / 9px 9px no-repeat,
+    linear-gradient(#333, #333) 6px 5px / 11px 11px no-repeat,
+    linear-gradient(135deg, #999, #fff) right 7px top 6px / 9px 9px no-repeat,
+    linear-gradient(#333, #333) right 6px top 5px / 11px 11px no-repeat,
+    var(--mac-ridges) 0 6px / 100% 9px no-repeat;
+}
+
+main[class*='docMainContainer'] > .container::after,
+.mdx-wrapper main.container::after {
+  content: "Dev Notes";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 8px;
+  background: var(--mac-platinum);
+  font-family: var(--mac-font);
+  font-size: 0.8rem;
+}
+
+/* The white pane inside the window. */
+main[class*='docMainContainer'] > .container > .row,
+main[class*='docMainContainer'] > .container > [class*='generatedIndexPage'],
+.mdx-wrapper main.container > .row {
+  flex: 1;
+  margin: 0;
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border: 1px solid;
+  border-color: var(--mac-shadow) #fff #fff var(--mac-shadow);
+}
+
+[class*='generatedIndexPage'] {
+  min-width: 100%; /* Docusaurus caps this at 75% with a layered !important; min-width wins over max-width. */
+  box-sizing: border-box;
+  padding: 1.5rem 2rem !important;
   display: flex;
   flex: 1;
   flex-direction: column;
 }
 
-.generatedIndexPage[class*='generatedIndexPage'] > footer {
+[class*='generatedIndexPage'] > footer {
   margin-top: auto;
+}
+
+/* Category index cards look like little windows. */
+.card {
+  border: 1px solid #000 !important;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  transition: none;
+}
+
+.card:hover {
+  border-color: #000 !important;
+  box-shadow: 2px 2px 0 var(--mac-highlight);
+}
+
+.card h2 {
+  font-size: 1rem;
+}
+
+.table-of-contents {
+  border-left: 1px dotted #999;
+  font-size: 0.8rem;
+}
+
+.pagination-nav__link {
+  padding: 0.6rem 1rem;
+}
+
+.pagination-nav__sublabel {
+  color: #555;
+}
+
+/* ---------- Sidebar: a Finder list window ---------- */
+
+.theme-doc-sidebar-container {
+  border-right: none !important;
+}
+
+.theme-doc-sidebar-container nav.menu {
+  margin: 1.5rem 0.25rem 1.5rem 1rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 4px solid var(--mac-platinum);
+  outline: 1px solid #000;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.45);
+  font-family: var(--mac-font);
+  font-size: 0.85rem;
+}
+
+.menu__link {
+  border-radius: 0;
+  padding: 0.15rem 0.4rem;
+  color: #000;
+}
+
+.menu__link:hover {
+  background: #e4e4f4;
+  color: #000;
+}
+
+.menu__link[aria-current='page'],
+.menu__link[aria-current='page']:hover {
+  background: var(--mac-highlight);
+  color: #fff;
+}
+
+/* An open category whose own page is showing: highlight the whole row, caret too. */
+.menu__list-item-collapsible--active {
+  background: transparent;
+}
+
+.menu__list-item-collapsible:has(> .menu__link[aria-current='page']) {
+  border-radius: 0;
+  background: var(--mac-highlight);
+}
+
+.menu__list-item-collapsible:has(> .menu__link[aria-current='page']) .menu__caret::before {
+  filter: invert(1);
+}
+
+/* Page icons on notes, folder icons on categories (folder rule last so it wins for nested categories). */
+.menu__list .menu__list .menu__link::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 13px;
+  margin-right: 0.4rem;
+  vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 14'%3E%3Cpath d='M.5.5h7l3 3v10H.5z' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M7.5.5v3h3' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.menu .menu__list-item-collapsible > .menu__link::before,
+.menu .menu__link--sublist-caret::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 13px;
+  margin-right: 0.4rem;
+  vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M1 5h14l3 3h21v23H1z' fill='%23a9b6ef' stroke='%23223' stroke-width='2'/%3E%3Cpath d='M1 11h38v20H1z' fill='%23c8d0f7' stroke='%23223' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Footer: plain text on the sky ---------- */
+
+.footer,
+.footer--dark {
+  background: transparent;
+  padding: 1rem;
+  color: #c9b8ec;
+  font-family: var(--mac-font);
+  font-size: 0.75rem;
 }
