@@ -1,0 +1,33 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: #fff;
+  animation: twinkle 3s steps(2) infinite;
+}
+
+.sparkle {
+  position: absolute;
+  color: #ffe9a8;
+  font-size: 14px;
+  line-height: 1;
+  text-shadow: 0 0 6px #ffd76a;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .sparkle {
+    animation: none;
+  }
+}
