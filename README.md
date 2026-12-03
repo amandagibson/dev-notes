@@ -1,43 +1,93 @@
-# Website
+# Dev Notes
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Brain storage by a nerd, for nerds: short notes on the things I keep having to look up, such as Git tricks, GitHub settings and formatter configs.
 
-## Installation
+**Live site:** https://amandagibson.github.io/dev-notes/
+
+The site is built with [Docusaurus](https://docusaurus.io/) and styled like Mac OS 9 windows on a starry night sky.
+
+## Run it locally
+
+You need Node.js 20 or later.
 
 ```bash
 npm install
-```
-
-**Note**: feel free to use the package manager of your choice.
-
-## Local Development
-
-```bash
 npm run start
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+`npm run start` opens the site at http://localhost:3000/dev-notes/ and reloads as you edit.
 
-## Build
+To check a production build, which also fails on broken links:
 
 ```bash
 npm run build
+npm run serve
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+## Add a note
+
+Notes live in `docs/`, one folder per section:
+
+```
+docs/
+├── Formatting/
+├── Git/
+└── GitHub/
+```
+
+To add a note, create a Markdown file in a section's folder:
+
+```md
+---
+sidebar_label: "Merge types"
+sidebar_position: 2
+---
+
+# Merge types
+
+...
+```
+
+- `sidebar_label` is the note's name in the sidebar and in its window's title bar.
+- `sidebar_position` sets its order within the section.
+
+To add a section, create a folder in `docs/` with a `_category_.json`:
+
+```json
+{
+  "label": "Git",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Notes on using Git for version control."
+  }
+}
+```
+
+The sidebar, the section's index page and the folder icons on the home page all update automatically.
+
+## Where the look comes from
+
+| File | What it does |
+| --- | --- |
+| `src/css/custom.css` | The site-wide theme: menu-bar navbar, starry background, window frames and the sidebar |
+| `src/pages/index.js` | The home page: one window with a folder per section |
+| `src/components/Stars/` | The twinkling stars on the home page |
+| `src/components/WindowTitle/` and `src/theme/` | Put each page's name in its window's title bar |
+| `static/img/logo.svg` | The pixel star logo |
+
+Headings and menus use [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) (SIL Open Font License), installed from `@fontsource/pixelify-sans`. The site is light-mode only.
 
 ## Deployment
 
-Using SSH:
+Every push to `main` deploys the site. `.github/workflows/deploy.yml` builds it and publishes `build/` to the `gh-pages` branch, which GitHub Pages serves. You can also start a deploy by hand from the repository's **Actions** tab.
 
-```bash
-USE_SSH=true npm run deploy
-```
+## Blog
 
-Not using SSH:
+The blog is switched off for now (`blog: false` in `docusaurus.config.js`), but `blog/` and the blog settings are kept for later. It still holds the sample posts from the Docusaurus template.
 
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
+To turn it on:
 
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+1. In `docusaurus.config.js`, delete `blog: false` and uncomment the `blog: { ... }` settings below it.
+2. Uncomment the Blog link in the navbar items in the same file.
+3. Replace the sample posts in `blog/` with your own.

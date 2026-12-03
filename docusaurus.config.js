@@ -52,6 +52,10 @@ const config = {
           // Remove this to remove the "edit this page" links.
           // editUrl: "https://github.com/amandagibson",
         },
+        // The blog is off for now; the posts in blog/ are kept for later.
+        // To turn it on, delete `blog: false` and uncomment the settings below
+        // (and the Blog link in the navbar further down).
+        blog: false,
         // blog: {
         //   showReadingTime: true,
         //   feedOptions: {
