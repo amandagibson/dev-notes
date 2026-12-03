@@ -78,8 +78,13 @@ body {
 }
 
 .navbar__logo {
-  height: 1.25rem;
-  margin-right: 0.4rem;
+  /* 32px is exactly 2x the 16px pixel art, so the pixels stay crisp. */
+  height: 32px;
+  margin-right: 0.3rem;
+}
+
+.navbar__logo img {
+  image-rendering: pixelated;
 }
 
 .navbar__title,
