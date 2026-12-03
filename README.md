@@ -6,6 +6,26 @@ Brain storage by a nerd, for nerds: short notes on the things I keep having to l
 
 The site is built with [Docusaurus](https://docusaurus.io/) and styled like Mac OS 9 windows on a starry night sky.
 
+![The home page: a Mac OS 9 style window on a starry night sky, with a folder for each section of notes](.github/readme/home.png)
+
+## What it looks like
+
+Each note opens in its own window, with the sections listed in a sidebar:
+
+![A note page: the sidebar lists sections and notes, and the note opens in a window titled with its name](.github/readme/note.png)
+
+Each section has an index page with a card for every note in it:
+
+![The GitHub section's index page, with a card for each note](.github/readme/section.png)
+
+On a phone, the sidebar moves into the menu:
+
+<p>
+  <img src=".github/readme/home-mobile.png" width="260" alt="The home page on a phone">
+  &nbsp;
+  <img src=".github/readme/note-mobile.png" width="260" alt="A note on a phone">
+</p>
+
 ## Run it locally
 
 You need Node.js 20 or later.
@@ -74,7 +94,9 @@ The sidebar, the section's index page and the folder icons on the home page all 
 | `src/pages/index.js` | The home page: one window with a folder per section |
 | `src/components/Stars/` | The twinkling stars on the home page |
 | `src/components/WindowTitle/` and `src/theme/` | Put each page's name in its window's title bar |
-| `static/img/logo.svg` | The pixel star logo |
+| `static/img/logo.svg`, `static/img/favicon.ico` | The pixel planet logo and tab icon |
+| `static/img/social-card.png` | The image shown when the site is shared as a link |
+| `.github/readme/` | The screenshots in this README. They're taken by hand, so retake them when the look changes. |
 
 Headings and menus use [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) (SIL Open Font License), installed from `@fontsource/pixelify-sans`. The site is light-mode only.
 
