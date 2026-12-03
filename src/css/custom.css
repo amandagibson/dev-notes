@@ -226,7 +226,14 @@ main[class*='docMainContainer'] > .container::before,
     var(--mac-ridges) 0 6px / 100% 9px no-repeat;
 }
 
-main[class*='docMainContainer'] > .container::after,
+/* Docs windows show the page's name (src/components/WindowTitle). */
+.platinum-titlebar__name--docs {
+  max-width: calc(100% - 64px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Standalone Markdown pages have no wrapper to name them, so they show the site name. */
 .mdx-wrapper main.container::after {
   content: "Dev Notes";
   position: absolute;
